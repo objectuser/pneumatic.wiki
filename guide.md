@@ -150,11 +150,29 @@ The database lookup filter enables lookups to a database based on its single inp
 The following are the key elements of the database lookup filter:
 
 1. dataSource - The DataSource that provides connections to the database that provides the lookup data.
-1. sqlSelect - The SQL select statement for performing the lookup.
-1. criteriaSchema - This schema provides parameters to the sqlSelect SQL statement. The columns on this schema are used to select column values from the input records.
 1. outputSchema - This is the schema that defines the output records. The filter uses the column definitions on this schema to select values from either input record values or the results of the lookup. The selection is based on the names of the inputs.
+1. lookup - The lookup element composes the SQL for the lookup and its parameters.  The parameters use SpEL and may reference the input record (inputRecord) as a variable.
 
 It is important to avoid name colisions to ensure the results are as expected. Use aliasing on the select statement if needed to ensure those columns do not conflict with those on the input schema. Alternatively, use a mapper filter to change the schema of the input before it comes into this filter.
+
+Consider the following example.
+
+```xml
+	<etl:pipe id="databaseLookupOutput" />
+	<etl:databaseLookup id="databaseLookup" name="Database Lookup">
+		<etl:input ref="mapperOutput" />
+		<etl:inputSchema ref="mapperMtbSchema" />
+		<etl:output ref="databaseLookupOutput" />
+		<etl:outputSchema ref="lookupSchema" />
+		<etl:dataSource ref="dataSource" />
+		<etl:lookup>
+			<etl:sql>
+				select year, cost from mtb where name = ?
+			</etl:sql>
+			<etl:parameter value="#inputRecord.name" />
+		</etl:lookup>
+	</etl:databaseLookup>
+```
 
 ## Database Reader
 
