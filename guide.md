@@ -187,8 +187,6 @@ The lookup element contains the SQL to use for the lookup and any parameters it 
 
 The parameters tag may use expressions. Variables available in the expression include the input record (inputRecord) and the job parameters (job).
 
-The lookup 
-
 ## Database Reader
 
 ## Database Writer
