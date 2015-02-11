@@ -174,6 +174,21 @@ Consider the following example.
 	</etl:databaseLookup>
 ```
 
+The data source reference (id="dataSource") is an object of type javax.sql.DataSource.  It might be defined like this:
+
+```xml
+	<jdbc:embedded-database id="dataSource" type="HSQL">
+		<jdbc:script location="classpath:db-schema.sql" />
+		<jdbc:script location="classpath:db-test-data.sql" />
+	</jdbc:embedded-database>
+```
+
+The lookup element contains the SQL to use for the lookup and any parameters it might have. Parameters are identified by a question mark. The values are specified by the parameter tag and filled in order.
+
+The parameters tag may use expressions. Variables available in the expression include the input record (inputRecord) and the job parameters (job).
+
+The lookup 
+
 ## Database Reader
 
 ## Database Writer
