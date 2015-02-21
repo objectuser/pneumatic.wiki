@@ -26,6 +26,6 @@ This is in development in the pneumatic-docs project.
 * Use Gradle as a launch tool?
 ** gradle build runMyJob
 
-# Consistent DSL
+## Consistent DSL
 
 There are areas where enabling Spring beans for extension is important. The DSL needs to be reviewed for these areas and Spring bean usage enabled.
