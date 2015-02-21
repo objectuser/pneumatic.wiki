@@ -41,9 +41,9 @@ Alternatives to the current XML-based DSL will be explored. Two options are:
 ## Additional Filters
 
 1. Splitter - split a single input to multiple outputs based on arbitrary criteria
--- the transformer already allows for this, but it is more complex than necessary for this goal
+    - the transformer already allows for this, but it is more complex than necessary for this goal
 1. Schema validator - validate a record based on a schema
--- this may allow some of the validations provided by existing filters to be factored out and simplified
+    - this may allow some of the validations provided by existing filters to be factored out and simplified
 1. Rule validator - support validating records according to rules
--- support data quality
--- arbitrary validations
+    - support data quality
+    - arbitrary validations
