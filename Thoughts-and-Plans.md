@@ -26,6 +26,24 @@ This is in development in the pneumatic-docs project.
 * Use Gradle as a launch tool?
 ** gradle build runMyJob
 
-## Consistent DSL
+## DSL
+
+### Consistency
 
 There are areas where enabling Spring beans for extension is important. The DSL needs to be reviewed for these areas and Spring bean usage enabled.
+
+### Alternatives
+
+Alternatives to the current XML-based DSL will be explored. Two options are:
+* A GUI to make Pneumatic.IO more approachable to traditional ETL developers
+* Groovy to make Pneumatic.IO more powerful for advanced users (this is purely speculative)
+
+## Additional Filters
+
+1. Splitter - split a single input to multiple outputs based on arbitrary criteria
+-- the transformer already allows for this, but it is more complex than necessary for this goal
+1. Schema validator - validate a record based on a schema
+-- this may allow some of the validations provided by existing filters to be factored out and simplified
+1. Rule validator - support validating records according to rules
+-- support data quality
+-- arbitrary validations
